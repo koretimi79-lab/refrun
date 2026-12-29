@@ -1,0 +1,25 @@
+# Render Blueprint: creates the web service and its database together.
+services:
+  - type: web
+    name: refrun
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: DB_HOST
+        fromDatabase: { name: refrun-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: refrun-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: refrun-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: refrun-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: refrun-db, property: password }
+
+databases:
+  - name: refrun-db
+    plan: free
+    postgresMajorVersion: "16"
